@@ -3,11 +3,11 @@ import Autoplay from "embla-carousel-autoplay";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
-import godOfWar from "@/assets/game-god-of-war.webp.asset.json";
-import fc27 from "@/assets/game-fc27.webp.asset.json";
-import needForSpeed from "@/assets/game-need-for-speed-heat.webp.asset.json";
-import gta from "@/assets/game-gta-v.webp.asset.json";
-import modernWarfare from "@/assets/game-modern-warfare-3.webp.asset.json";
+import godOfWar from "@/assets/god_of_war_poster.webp.asset.json";
+import fc27 from "@/assets/fc27_poster.webp.asset.json";
+import needForSpeed from "@/assets/nfs_heat_poster.webp.asset.json";
+import gta from "@/assets/gta5_poster.webp.asset.json";
+import modernWarfare from "@/assets/mw3_poster.webp.asset.json";
 
 const games = [
   { title: "God of War", image: godOfWar.url },

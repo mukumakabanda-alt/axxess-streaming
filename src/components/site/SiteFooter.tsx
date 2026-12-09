@@ -16,7 +16,7 @@ export function SiteFooter() {
               Axxess<span className="text-primary">.</span>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Zambia's premium streaming access platform. Fast activation, no contracts, delivered via WhatsApp.
+              Watch. Play. Discover. Netflix, PS4 rentals in Kitwe and entertainment worth coming back for.
             </p>
           </div>
 
@@ -26,11 +26,12 @@ export function SiteFooter() {
               Navigate
             </h4>
             <ul className="mt-4 space-y-3 text-sm">
-              <li><a href="/#plans" className="text-foreground/70 transition-colors hover:text-foreground">Pricing</a></li>
+              <li><Link to="/netflix" className="text-foreground/70 transition-colors hover:text-foreground">Netflix</Link></li>
               <li><Link to="/console-rentals" className="text-foreground/70 transition-colors hover:text-foreground">PS4 rentals</Link></li>
               <li><a href="/#how" className="text-foreground/70 transition-colors hover:text-foreground">How it works</a></li>
               <li><Link to="/rewards" className="text-foreground/70 transition-colors hover:text-foreground">Rewards</Link></li>
-              <li><Link to="/news" className="text-foreground/70 transition-colors hover:text-foreground">News</Link></li>
+              <li><Link to="/picks" className="text-foreground/70 transition-colors hover:text-foreground">Axxess Picks</Link>
+              </li><li><Link to="/my-axxess" className="text-foreground/70 transition-colors hover:text-foreground">My Axxess</Link></li>
               <li><Link to="/contact" className="text-foreground/70 transition-colors hover:text-foreground">Support</Link></li>
             </ul>
           </div>
@@ -72,7 +73,7 @@ export function SiteFooter() {
             © {new Date().getFullYear()} Axxess Entertainment. All rights reserved.
           </p>
           <p className="text-xs text-muted-foreground">
-            Zambia's #1 streaming deal.
+            This product uses the TMDB API but is not endorsed or certified by TMDB.
           </p>
         </div>
       </div>

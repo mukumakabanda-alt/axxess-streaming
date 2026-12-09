@@ -1,0 +1,5 @@
+import { Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
+import { RENTAL_ANCHORS, formatRentalDuration } from "@/lib/rentalPricing";
+import { ExternalLink, Gamepad2 } from "lucide-react";
+export function GamingTab() { return <section className="max-w-3xl"><h3 className="flex items-center gap-2 font-display text-xl font-bold"><Gamepad2 className="text-primary" /> PS4 rentals</h3><p className="mt-3 text-sm text-muted-foreground">Rental enquiries arrive on your configured WhatsApp number. Confirm availability and arrangements there.</p><div className="mt-7 divide-y divide-border">{RENTAL_ANCHORS.map(([h,p])=><div key={h} className="flex justify-between py-4 text-sm"><span>{formatRentalDuration(h)}</span><span className="font-bold">K{p}</span></div>)}</div><div className="mt-8 flex flex-wrap gap-3"><Button asChild variant="outline"><Link to="/console-rentals">Rental page <ExternalLink /></Link></Button><Button asChild variant="outline"><Link to="/console-rentals/activate">Start-up & activation guide <ExternalLink /></Link></Button></div></section>; }

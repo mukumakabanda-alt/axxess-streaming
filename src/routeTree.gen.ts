@@ -12,7 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ConsoleRentalsRouteImport } from './routes/console-rentals'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as MyAxxessRouteImport } from './routes/my-axxess'
+import { Route as NetflixRouteImport } from './routes/netflix'
 import { Route as NewsRouteImport } from './routes/news'
+import { Route as PicksRouteImport } from './routes/picks'
 import { Route as RenewRouteImport } from './routes/renew'
 import { Route as ReserveRouteImport } from './routes/reserve'
 import { Route as RewardsRouteImport } from './routes/rewards'
@@ -38,9 +41,24 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MyAxxessRoute = MyAxxessRouteImport.update({
+  id: '/my-axxess',
+  path: '/my-axxess',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NetflixRoute = NetflixRouteImport.update({
+  id: '/netflix',
+  path: '/netflix',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NewsRoute = NewsRouteImport.update({
   id: '/news',
   path: '/news',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PicksRoute = PicksRouteImport.update({
+  id: '/picks',
+  path: '/picks',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RenewRoute = RenewRouteImport.update({
@@ -93,7 +111,10 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/console-rentals': typeof ConsoleRentalsRoute
   '/contact': typeof ContactRoute
+  '/my-axxess': typeof MyAxxessRoute
+  '/netflix': typeof NetflixRoute
   '/news': typeof NewsRoute
+  '/picks': typeof PicksRoute
   '/renew': typeof RenewRoute
   '/reserve': typeof ReserveRoute
   '/rewards': typeof RewardsRoute
@@ -108,7 +129,10 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/console-rentals': typeof ConsoleRentalsRoute
   '/contact': typeof ContactRoute
+  '/my-axxess': typeof MyAxxessRoute
+  '/netflix': typeof NetflixRoute
   '/news': typeof NewsRoute
+  '/picks': typeof PicksRoute
   '/renew': typeof RenewRoute
   '/reserve': typeof ReserveRoute
   '/rewards': typeof RewardsRoute
@@ -124,7 +148,10 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/console-rentals': typeof ConsoleRentalsRoute
   '/contact': typeof ContactRoute
+  '/my-axxess': typeof MyAxxessRoute
+  '/netflix': typeof NetflixRoute
   '/news': typeof NewsRoute
+  '/picks': typeof PicksRoute
   '/renew': typeof RenewRoute
   '/reserve': typeof ReserveRoute
   '/rewards': typeof RewardsRoute
@@ -141,7 +168,10 @@ export interface FileRouteTypes {
     | '/'
     | '/console-rentals'
     | '/contact'
+    | '/my-axxess'
+    | '/netflix'
     | '/news'
+    | '/picks'
     | '/renew'
     | '/reserve'
     | '/rewards'
@@ -156,7 +186,10 @@ export interface FileRouteTypes {
     | '/'
     | '/console-rentals'
     | '/contact'
+    | '/my-axxess'
+    | '/netflix'
     | '/news'
+    | '/picks'
     | '/renew'
     | '/reserve'
     | '/rewards'
@@ -171,7 +204,10 @@ export interface FileRouteTypes {
     | '/'
     | '/console-rentals'
     | '/contact'
+    | '/my-axxess'
+    | '/netflix'
     | '/news'
+    | '/picks'
     | '/renew'
     | '/reserve'
     | '/rewards'
@@ -187,7 +223,10 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ConsoleRentalsRoute: typeof ConsoleRentalsRoute
   ContactRoute: typeof ContactRoute
+  MyAxxessRoute: typeof MyAxxessRoute
+  NetflixRoute: typeof NetflixRoute
   NewsRoute: typeof NewsRoute
+  PicksRoute: typeof PicksRoute
   RenewRoute: typeof RenewRoute
   ReserveRoute: typeof ReserveRoute
   RewardsRoute: typeof RewardsRoute
@@ -222,11 +261,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/my-axxess': {
+      id: '/my-axxess'
+      path: '/my-axxess'
+      fullPath: '/my-axxess'
+      preLoaderRoute: typeof MyAxxessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/netflix': {
+      id: '/netflix'
+      path: '/netflix'
+      fullPath: '/netflix'
+      preLoaderRoute: typeof NetflixRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/news': {
       id: '/news'
       path: '/news'
       fullPath: '/news'
       preLoaderRoute: typeof NewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/picks': {
+      id: '/picks'
+      path: '/picks'
+      fullPath: '/picks'
+      preLoaderRoute: typeof PicksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/renew': {
@@ -299,7 +359,10 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ConsoleRentalsRoute: ConsoleRentalsRoute,
   ContactRoute: ContactRoute,
+  MyAxxessRoute: MyAxxessRoute,
+  NetflixRoute: NetflixRoute,
   NewsRoute: NewsRoute,
+  PicksRoute: PicksRoute,
   RenewRoute: RenewRoute,
   ReserveRoute: ReserveRoute,
   RewardsRoute: RewardsRoute,

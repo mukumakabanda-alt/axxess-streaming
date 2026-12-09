@@ -150,7 +150,7 @@ export function SettingsTab() {
           />
           <p className="mt-1.5 text-xs text-muted-foreground">
             Used by every WhatsApp button and link on the site — chat button, footer, contact page,
-            checkout confirmation, rewards, reservations, news and renewals. You can type it as
+            checkout confirmation, rewards, PS4 enquiries and renewals. You can type it as
             0574161927 or +260574161927; we save it in the right format.
           </p>
         </div>
@@ -186,69 +186,6 @@ export function SettingsTab() {
             <Label>Airtel account name</Label>
             <Input value={values.airtel_payment_name} onChange={(e) => set("airtel_payment_name", e.target.value)} placeholder="Full name" />
           </div>
-        </div>
-      </div>
-
-      {/* News page controls */}
-      <div className="rounded-2xl border border-border gradient-card p-6">
-        <div className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/12 text-primary">
-            <Newspaper className="h-4 w-4" />
-          </span>
-          <h3 className="font-display text-base font-bold">News page</h3>
-        </div>
-
-        <div className="mt-4 flex items-center justify-between gap-4 py-2">
-          <div>
-            <Label>Featured story hero</Label>
-            <p className="text-xs text-muted-foreground">Big cinematic story pinned to the top of /news.</p>
-          </div>
-          <Switch
-            checked={values.news_hero_enabled === "true"}
-            onCheckedChange={(c) => set("news_hero_enabled", c ? "true" : "false")}
-          />
-        </div>
-
-        <div className="mt-2 flex items-center justify-between gap-4 py-2 border-t border-border">
-          <div>
-            <Label>Conversion banner</Label>
-            <p className="text-xs text-muted-foreground">Sticky "watch it now" strip under the category tabs.</p>
-          </div>
-          <Switch
-            checked={values.news_banner_enabled === "true"}
-            onCheckedChange={(c) => set("news_banner_enabled", c ? "true" : "false")}
-          />
-        </div>
-
-        {values.news_banner_enabled === "true" && (
-          <div className="mt-2">
-            <Label>Banner message</Label>
-            <Textarea
-              value={values.news_banner_message}
-              onChange={(e) => set("news_banner_message", e.target.value)}
-              rows={2}
-              maxLength={140}
-            />
-          </div>
-        )}
-
-        <div className="mt-4">
-          <Label>Refresh live news every</Label>
-          <Select value={values.news_cache_minutes} onValueChange={(v) => set("news_cache_minutes", v)}>
-            <SelectTrigger className="mt-1.5">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="15">15 minutes</SelectItem>
-              <SelectItem value="30">30 minutes</SelectItem>
-              <SelectItem value="45">45 minutes</SelectItem>
-              <SelectItem value="60">1 hour</SelectItem>
-              <SelectItem value="120">2 hours</SelectItem>
-            </SelectContent>
-          </Select>
-          <p className="mt-1.5 text-xs text-muted-foreground">
-            How long a visitor's feed is cached before Axxess News re-fetches from TMDB/NewsData. Lower = fresher but more API calls.
-          </p>
         </div>
       </div>
 

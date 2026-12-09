@@ -382,11 +382,11 @@ function RenewPage() {
                             {sub.service_name} is full right now — no profile is free to assign.
                           </p>
                           <a
-                            href="/reserve"
+                            href={waLink(cfg.whatsappNumber, "Hi Axxess! Please help me check Netflix renewal availability.")} target="_blank" rel="noopener noreferrer"
                             className="mt-4 w-full flex items-center justify-center gap-2 rounded-2xl border py-3.5 text-sm font-bold transition-all hover:border-primary/40"
                             style={{ borderColor: "rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.6)" }}
                           >
-                            Reserve a slot instead <ArrowRight className="h-4 w-4" />
+                            Check availability on WhatsApp <ArrowRight className="h-4 w-4" />
                           </a>
                         </>
                       ) : (
@@ -444,7 +444,7 @@ function RenewPage() {
                         s.is_full ? (
                           <a
                             key={s.id}
-                            href="/reserve"
+                            href={waLink(cfg.whatsappNumber, "Hi Axxess! Please help me check Netflix renewal availability.")} target="_blank" rel="noopener noreferrer"
                             className="w-full flex items-center justify-between rounded-2xl border p-3 text-left transition-all hover:border-primary/40"
                             style={{ borderColor: "rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.02)" }}
                           >

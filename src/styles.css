@@ -360,3 +360,5 @@
     transition-duration: 0.01ms !important;
   }
     }
+
+@keyframes console-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }

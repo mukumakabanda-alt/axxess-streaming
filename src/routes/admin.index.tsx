@@ -10,7 +10,7 @@ import { TestimonialsTab } from "@/components/admin/TestimonialsTab";
 import { UpdatesTab } from "@/components/admin/UpdatesTab";
 import { ReferralsTab } from "@/components/admin/ReferralsTab";
 import { SettingsTab } from "@/components/admin/SettingsTab";
-import { ReservationsTab } from "@/components/admin/ReservationsTab";
+import { GamingTab } from "@/components/admin/GamingTab";
 import { NetflixAccountsTab } from "@/components/admin/NetflixAccountsTab";
 import {
   LayoutDashboard, ShoppingCart, Users, Package,
@@ -34,14 +34,14 @@ export const Route = createFileRoute("/admin/")(({
 }));
 
 type TabId =
-  | "overview" | "orders" | "reservations" | "subs"
+  | "overview" | "orders" | "gaming" | "subs"
   | "services" | "netflix"
   | "testimonials" | "updates" | "referrals" | "settings";
 
 const NAV: { id: TabId; label: string; icon: any; badge?: string }[] = [
   { id: "overview",     label: "Overview",      icon: LayoutDashboard },
   { id: "orders",       label: "Orders",        icon: ShoppingCart },
-  { id: "reservations", label: "Reservations",  icon: Calendar },
+  { id: "gaming", label: "PS4 Rentals",  icon: Calendar },
   { id: "subs",         label: "Subscriptions", icon: Users },
   { id: "services",     label: "Services",      icon: Package },
   { id: "netflix",      label: "Netflix",       icon: Tv },
@@ -67,7 +67,8 @@ function AdminPage() {
     return <Navigate to="/admin/login" />;
   }
 
-  const current = NAV.find((n) => n.id === active)!;
+  const current = NAV.find((n) => n.id === active) ?? NAV[0];
+  if (!current) return null;
 
 
   const handleNav = (id: TabId) => {
@@ -195,7 +196,7 @@ function AdminPage() {
         <main className="flex-1 overflow-auto px-4 py-6 sm:px-6">
           {active === "overview"     && <OverviewTab />}
           {active === "orders"       && <OrdersTab />}
-          {active === "reservations" && <ReservationsTab />}
+          {active === "gaming" && <GamingTab />}
           {active === "subs"         && <SubscriptionsTab />}
           {active === "services"     && <ServicesTab />}
           {active === "netflix"      && <NetflixAccountsTab />}

@@ -729,10 +729,8 @@ export function Hero3D() {
               lineHeight: 1.8,
             }}
           >
-            <span style={{ color: "rgba(255,255,255,0.72)", fontWeight: 500 }}>Netflix</span>.{" "}
-            <span style={{ color: "rgba(255,255,255,0.72)", fontWeight: 500 }}>From K40</span>.{" "}
-            <span style={{ color: "rgba(255,255,255,0.72)", fontWeight: 500 }}>No card</span>. Via{" "}
-            <span style={{ color: "rgba(255,255,255,0.72)", fontWeight: 500 }}>WhatsApp</span>. In 15 minutes.
+            Watch. Play. Discover.
+            <br />Netflix, PS4 rentals and your next great story.
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-8 flex flex-col items-center">

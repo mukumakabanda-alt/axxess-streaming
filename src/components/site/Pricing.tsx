@@ -1,3 +1,4 @@
+import { useSiteConfig } from "@/lib/siteConfig";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Check, Loader2, Flame, ArrowRight } from "lucide-react";
@@ -25,6 +26,7 @@ function getDirectPrice(slug: string, name: string) {
 type Service = PricingService;
 
 export function Pricing() {
+  const cfg = useSiteConfig();
   const [services,    setServices]    = useState<Service[] | null>(null);
   const [selected,    setSelected]    = useState<Service | null>(null);
   const [ordersToday, setOrdersToday] = useState<Record<string, number>>({});
@@ -162,7 +164,7 @@ export function Pricing() {
             Pick your plan.
           </h2>
           <p className="text-base max-w-md" style={{ color: "rgba(255,255,255,0.4)", lineHeight: 1.7 }}>
-            No card. No contract. Activated via WhatsApp in 15 minutes.
+            Netflix Lite K40 for 15 days. Personal K90 per month. Confirm your access on WhatsApp.
           </p>
         </div>
 
@@ -286,14 +288,15 @@ export function Pricing() {
                     </p>
                   )}
 
+                  {!isFull && <Button asChild variant="outline" className="mb-3 w-full"><a href={`https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(`Hi Axxess! I found you through the Netflix page. I am interested in ${s.name} at K${s.price_kwacha}. Please confirm access and payment details.`)}`} target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <ArrowRight /></a></Button>}
                   {/* CTA */}
                   {isFull ? (
                     <a
-                      href="/reserve"
+                      href={`https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(`Hi Axxess! Please confirm availability for ${s.name}.`)}`} target="_blank" rel="noopener noreferrer"
                       className="flex w-full items-center justify-center gap-2 rounded-full border py-3 text-sm font-semibold transition-all hover:border-primary/40 hover:text-white"
                       style={{ borderColor: "rgba(255,255,255,0.12)", color: "rgba(255,255,255,0.5)" }}
                     >
-                      Reserve a slot <ArrowRight className="h-3.5 w-3.5" />
+                      Check availability <ArrowRight className="h-3.5 w-3.5" />
                     </a>
                   ) : (
                     <Button

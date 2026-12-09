@@ -1,30 +1,27 @@
-import gta from "@/assets/gta5_gameplay.mp4.asset.json";
-import gtaPoster from "@/assets/gta5_gameplay.jpg.asset.json";
-import fc from "@/assets/fc27_gameplay.mp4.asset.json";
-import fcPoster from "@/assets/fc27_gameplay.jpg.asset.json";
-import nfs from "@/assets/nfs_heat_gameplay.mp4.asset.json";
-import nfsPoster from "@/assets/nfs_heat_gameplay.jpg.asset.json";
-
+import { useEffect, useState } from "react";
+import { Play, ArrowLeft, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import fc from "@/assets/fc_match_highlight.mp4.asset.json";
+import fcPoster from "@/assets/fc_match_highlight.jpg.asset.json";
+import gta from "@/assets/gta_heist_highlight.mp4.asset.json";
+import gtaPoster from "@/assets/gta_heist_highlight.jpg.asset.json";
+import chase from "@/assets/gta_chase_highlight.mp4.asset.json";
+import chasePoster from "@/assets/gta_chase_highlight.jpg.asset.json";
+import streets from "@/assets/gta_streets_highlight.mp4.asset.json";
+import streetsPoster from "@/assets/gta_streets_highlight.jpg.asset.json";
+import nfs from "@/assets/nfs_tunnel_highlight.mp4.asset.json";
+import nfsPoster from "@/assets/nfs_tunnel_highlight.jpg.asset.json";
 const clips = [
-  { title: "FC 27", src: fc.url, poster: fcPoster.url, portrait: false },
-  { title: "GTA 5", src: gta.url, poster: gtaPoster.url, portrait: false },
-  { title: "Need for Speed Heat", src: nfs.url, poster: nfsPoster.url, portrait: true },
+ {title:"FC 27",subtitle:"A match worth staying in for.",src:fc.url,poster:fcPoster.url},
+ {title:"GTA 5",subtitle:"A little chaos. A lot of Los Santos.",src:gta.url,poster:gtaPoster.url},
+ {title:"Need for Speed Heat",subtitle:"Night drives hit different.",src:nfs.url,poster:nfsPoster.url},
+ {title:"GTA 5",subtitle:"The chase is on.",src:chase.url,poster:chasePoster.url},
+ {title:"GTA 5",subtitle:"Your city. Your next adventure.",src:streets.url,poster:streetsPoster.url},
 ];
-
-// preload="none" keeps the page light: nothing downloads until a visitor taps play.
 export function GameplayClips() {
-  return (
-    <div className="mt-10 border-b border-border pb-8">
-      <h2 className="text-xl font-semibold">See it in action</h2>
-      <p className="mt-2 text-sm text-muted-foreground">Real gameplay, filmed on our rental consoles.</p>
-      <div className="mt-6 grid gap-4 sm:grid-cols-3">
-        {clips.map((c) => (
-          <figure key={c.title}>
-            <video src={c.src} poster={c.poster} controls playsInline preload="none" className={`w-full rounded-lg bg-card object-cover ${c.portrait ? "aspect-[9/16] sm:aspect-[9/16]" : "aspect-video sm:aspect-[9/16]"}`} />
-            <figcaption className="mt-2 text-sm font-medium">{c.title}</figcaption>
-          </figure>
-        ))}
-      </div>
-    </div>
-  );
+ const [index,setIndex]=useState(0);const [playing,setPlaying]=useState(false);
+ useEffect(()=>{ const d=new Date();setIndex(Math.floor(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())/86400000)%clips.length); },[]);
+ const clip=clips[index];if(!clip)return null;
+ const move=(amount:number)=>{setPlaying(false);setIndex(i=>(i+amount+clips.length)%clips.length);};
+ return <section className="mx-auto max-w-5xl px-5 py-14 sm:px-8"><div className="mb-6 flex items-end justify-between gap-3"><div><p className="text-xs font-semibold uppercase text-primary">Highlight of the day</p><h2 className="mt-3 font-display text-3xl font-bold">{clip.title}</h2><p className="mt-2 text-sm text-muted-foreground">{clip.subtitle}</p></div><div className="flex gap-1"><Button variant="ghost" size="icon" aria-label="Previous highlight" title="Previous highlight" onClick={()=>move(-1)}><ArrowLeft /></Button><Button variant="ghost" size="icon" aria-label="Next highlight" title="Next highlight" onClick={()=>move(1)}><ArrowRight /></Button></div></div><div className="relative overflow-hidden rounded-lg bg-card">{playing?<video key={clip.src} src={clip.src} poster={clip.poster} controls autoPlay playsInline preload="none" className="aspect-video max-h-[70svh] w-full object-contain" />:<><img src={clip.poster} alt={`${clip.title} gameplay filmed on our console`} className="aspect-video w-full object-contain" loading="lazy"/><Button variant="secondary" size="icon" className="absolute left-1/2 top-1/2 size-16 -translate-x-1/2 -translate-y-1/2 rounded-full" aria-label={`Play ${clip.title} highlight`} onClick={()=>setPlaying(true)}><Play className="size-6" /></Button></>}</div><p className="mt-3 text-xs text-muted-foreground">Real footage from the Axxess console · {index+1} / {clips.length}</p></section>;
 }

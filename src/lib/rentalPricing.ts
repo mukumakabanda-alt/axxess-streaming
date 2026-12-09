@@ -17,7 +17,9 @@ export const RENTAL_STOPS = [6, 9, 12, 18, 24, 36, 48, 72, 96, 120, 144, 168, 24
 export function rentalPrice(hours: number): number {
   const h = Math.min(MAX_RENTAL_HOURS, Math.max(MIN_RENTAL_HOURS, hours));
   for (let i = 0; i < RENTAL_ANCHORS.length; i++) {
-    const [ah, ap] = RENTAL_ANCHORS[i]!;
+    const anchor = RENTAL_ANCHORS[i];
+    if (!anchor) continue;
+    const [ah, ap] = anchor;
     if (h === ah) return ap;
     const next = RENTAL_ANCHORS[i + 1];
     if (next && h > ah && h < next[0]) {
@@ -25,7 +27,7 @@ export function rentalPrice(hours: number): number {
       return Math.round(raw / 5) * 5;
     }
   }
-  return RENTAL_ANCHORS[RENTAL_ANCHORS.length - 1]![1];
+  return 1500;
 }
 
 export function formatRentalDuration(hours: number): string {

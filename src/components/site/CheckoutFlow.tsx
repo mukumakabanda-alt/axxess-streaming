@@ -117,8 +117,8 @@ export function CheckoutFlow({
 
     if (freshService?.is_full) {
       setSubmitting(false);
-      toast.error(`${orderService.name} just filled up — taking you to reserve a slot instead.`);
-      window.location.href = "/reserve";
+      toast.error(`${orderService.name} is full right now. Contact Axxess to check availability.`);
+      onClose();
       return;
     }
 
