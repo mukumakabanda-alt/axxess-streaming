@@ -733,17 +733,14 @@ export function Hero3D() {
             <br />Netflix, PS4 rentals and your next great story.
           </motion.p>
 
-          <motion.div variants={fadeUp} className="mt-8 flex flex-col items-center">
-            <Button asChild className="hero-btn-primary h-auto">
-              <a href="#plans" onClick={(e) => {
-                e.preventDefault();
-                document.getElementById("plans")?.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth" });
-              }}>See Plans <ArrowRight /></a>
+          <motion.div variants={fadeUp} className="mt-8 grid w-full max-w-md grid-cols-2 gap-3">
+            <Button asChild className="hero-btn-primary h-auto min-w-0 whitespace-normal px-4 text-center">
+              <Link to="/netflix">See Netflix prices <ArrowRight /></Link>
             </Button>
-            <Button asChild variant="outline" className="mt-5 h-10 rounded-full border-primary/30 bg-card/70 px-5 text-xs text-foreground/80 hover:border-primary/60 hover:bg-card">
-              <Link to="/console-rentals"><Gamepad2 className="text-primary" /> Rent a console <ArrowRight className="size-3" /></Link>
+            <Button asChild variant="outline" className="h-auto min-w-0 whitespace-normal rounded-full border-glow-alt/60 bg-background px-4 py-3 text-foreground shadow-[0_0_28px_-6px_var(--glow-alt)] hover:bg-card">
+              <Link to="/console-rentals"><Gamepad2 className="text-glow-alt" /> Rent a console</Link>
             </Button>
-            <p className="mt-2.5 text-[11px] text-muted-foreground">Kitwe only · PS4 rentals</p>
+            <p className="col-span-2 text-center text-[11px] text-muted-foreground">PS4 rentals · Kitwe only</p>
           </motion.div>
 
         </div>

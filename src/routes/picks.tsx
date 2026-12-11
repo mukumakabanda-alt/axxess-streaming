@@ -1,11 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { SiteShell } from "@/components/site/SiteShell";
-import { WatchFinder } from "@/components/site/WatchFinder";
-import { getTrendingShows } from "@/lib/tmdb.functions";
-import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+// Picks lives on the homepage; the old page redirects there permanently.
 export const Route = createFileRoute("/picks")({
- loader: () => getTrendingShows(),
- head: () => ({ meta: [{ title: "Axxess Picks — Find Your Next Movie or Series" }, { name: "description", content: "Discover your next Netflix movie or series with a playful four-question taste matcher, powered by TMDB and AI." }, { property: "og:title", content: "Axxess Picks — Your Next Watch" }, { property: "og:description", content: "Four questions. Fresh stories. Movie and series recommendations matched to your mood." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }], links: [{ rel: "canonical", href: "https://axxess-streaming.lovable.app/picks" }] }), component: PicksPage,
+  beforeLoad: () => { throw redirect({ to: "/", hash: "watch-finder", statusCode: 301 }); },
 });
-function PicksPage() { const shows = Route.useLoaderData(); return <SiteShell><header className="mx-auto max-w-5xl px-5 pt-12 sm:px-8"><p className="text-xs font-semibold uppercase text-primary">Watch. Play. Discover.</p><h1 className="mt-4 font-display text-4xl font-bold sm:text-5xl">Axxess Picks</h1><p className="mt-4 max-w-lg leading-7 text-muted-foreground">Good stories deserve to be found. Let's find yours.</p></header><WatchFinder />{shows.length > 0 && <section className="mx-auto max-w-5xl border-t border-border px-5 py-10 sm:px-8"><h2 className="font-display text-2xl font-bold">On the radar</h2><p className="mt-2 text-sm text-muted-foreground">Popular on Netflix's US catalogue. Local availability may differ.</p><div className="mt-6 grid grid-cols-3 gap-3 sm:gap-7">{shows.slice(0,3).map(s => <article key={s.title}><img src={s.poster} alt={s.title} loading="lazy" className="aspect-[2/3] w-full rounded-lg object-cover"/><h3 className="mt-3 text-sm font-semibold">{s.title}</h3>{s.rating && <p className="mt-1 text-xs text-muted-foreground">TMDB {s.rating}/10</p>}</article>)}</div><div className="mt-10 flex flex-wrap items-center justify-between gap-5 border-t border-border pt-8"><div><h2 className="font-display text-xl font-semibold">Tonight, trade the remote for a controller.</h2><p className="mt-2 text-sm text-muted-foreground">Five PS4 games. Your own game night in Kitwe.</p></div><Button asChild variant="outline"><Link to="/console-rentals">Explore PS4 rentals <ArrowRight /></Link></Button></div></section>}</SiteShell>; }

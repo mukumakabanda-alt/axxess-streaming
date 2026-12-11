@@ -35,10 +35,8 @@ function ConsoleRentalsPage() {
         <div className="flex items-center gap-2 text-xs font-semibold uppercase text-primary"><MapPin className="size-3.5" /> Kitwe only</div>
         <h1 className="mt-4 text-4xl font-bold sm:text-5xl">PS4 rentals</h1>
         <p className="mt-4 text-lg text-muted-foreground">Your living room. Your next arena.</p>
-        <div className="mt-8 grid items-center gap-8 sm:grid-cols-2">
-          <img src={consoleImage.url} alt="Black PlayStation 4 console and controller from the Axxess rental poster" width={680} height={584} className="mx-auto aspect-[680/584] w-full max-w-lg rounded-lg object-cover motion-safe:animate-[console-float_8s_ease-in-out_infinite]" />
-          <RentalGames />
-        </div>
+        <img src={consoleImage.url} alt="Black PlayStation 4 console and controller from the Axxess rental poster" width={680} height={584} className="mx-auto aspect-[680/584] w-full max-w-md rounded-lg object-cover mt-8 motion-safe:animate-[console-float_8s_ease-in-out_infinite]" />
+        <RentalGames />
 
         <div className="mt-10 border-b border-border pb-8">
           <h2 className="flex items-center gap-2 text-xl font-semibold"><Gamepad2 className="size-5 text-primary" /> Your rental includes</h2>
@@ -55,7 +53,7 @@ function ConsoleRentalsPage() {
           <Button asChild variant="outline" size="sm" className="mt-4"><Link to="/console-rentals/activate">How to activate <ArrowRight /></Link></Button>
         </div>
         <Button asChild variant="link" className="h-auto whitespace-normal px-0 text-left text-sm text-muted-foreground">
-          <Link to="/" hash="plans">Not in Kitwe? Streaming works anywhere in Zambia <ArrowRight /></Link>
+          <Link to="/netflix">Not in Kitwe? Streaming works anywhere in Zambia <ArrowRight /></Link>
         </Button>
       </section>
     </SiteShell>

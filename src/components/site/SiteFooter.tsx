@@ -30,8 +30,7 @@ export function SiteFooter() {
               <li><Link to="/console-rentals" className="text-foreground/70 transition-colors hover:text-foreground">PS4 rentals</Link></li>
               <li><a href="/#how" className="text-foreground/70 transition-colors hover:text-foreground">How it works</a></li>
               <li><Link to="/rewards" className="text-foreground/70 transition-colors hover:text-foreground">Rewards</Link></li>
-              <li><Link to="/picks" className="text-foreground/70 transition-colors hover:text-foreground">Axxess Picks</Link>
-              </li><li><Link to="/my-axxess" className="text-foreground/70 transition-colors hover:text-foreground">My Axxess</Link></li>
+              <li><Link to="/" hash="watch-finder" className="text-foreground/70 transition-colors hover:text-foreground">Find a watch</Link></li><li><Link to="/my-axxess" className="text-foreground/70 transition-colors hover:text-foreground">My Axxess</Link></li>
               <li><Link to="/contact" className="text-foreground/70 transition-colors hover:text-foreground">Support</Link></li>
             </ul>
           </div>

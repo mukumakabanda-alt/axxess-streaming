@@ -267,7 +267,7 @@ function RenewPage() {
                   </a>.
                 </p>
                 <a
-                  href="/#plans"
+                  href="/netflix"
                   className="mt-4 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-white"
                 >
                   Browse Plans <ArrowRight className="h-3.5 w-3.5" />

@@ -164,7 +164,7 @@ export function Pricing() {
             Pick your plan.
           </h2>
           <p className="text-base max-w-md" style={{ color: "rgba(255,255,255,0.4)", lineHeight: 1.7 }}>
-            Netflix Lite K40 for 15 days. Personal K90 per month. Confirm your access on WhatsApp.
+            Netflix Lite K40 for 15 days. Personal K90 per month. Pick one and pay in a few taps.
           </p>
         </div>
 
@@ -209,7 +209,7 @@ export function Pricing() {
                     el.style.transform  = "perspective(900px) rotateX(0) rotateY(0) translateZ(0)";
                     el.style.transition = "transform 600ms cubic-bezier(0.16,1,0.3,1)";
                   }}
-                  className="relative flex flex-col overflow-hidden rounded-3xl p-5 sm:p-6"
+                  className="plan-float relative flex flex-col overflow-hidden rounded-3xl p-5 sm:p-6"
                   style={{
                     background:     `radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,0.05) 0%, transparent 65%), rgba(12,12,12,0.9)`,
                     border:         isFeatured ? `1px solid ${accentHex}50` : "1px solid rgba(255,255,255,0.07)",
@@ -287,8 +287,6 @@ export function Pricing() {
                       Pay for 2 months or more at checkout and skip monthly renewals.
                     </p>
                   )}
-
-                  {!isFull && <Button asChild variant="outline" className="mb-3 w-full"><a href={`https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(`Hi Axxess! I found you through the Netflix page. I am interested in ${s.name} at K${s.price_kwacha}. Please confirm access and payment details.`)}`} target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <ArrowRight /></a></Button>}
                   {/* CTA */}
                   {isFull ? (
                     <a

@@ -295,7 +295,7 @@ export function Testimonials() {
             </div>
             <div className="flex flex-col gap-3 w-full sm:w-auto">
               <a
-                href="#plans"
+                href="/netflix"
                 onClick={(e) => { e.preventDefault(); document.getElementById("plans")?.scrollIntoView({ behavior: "smooth" }); }}
                 className="inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-sm font-black text-white transition-all hover:opacity-90 hover:scale-105 active:scale-95"
                 style={{ background: "#E5192A", boxShadow: "0 0 32px -8px rgba(229,25,42,0.7)", minWidth: 180 }}

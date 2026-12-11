@@ -20,6 +20,7 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-glow: var(--primary-glow);
+  --color-glow-alt: var(--glow-alt);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -59,6 +60,7 @@
   --muted-foreground: oklch(0.72 0.01 280);
 
   --accent: oklch(0.22 0.01 280);
+  --glow-alt: oklch(0.78 0.14 215);
   --accent-foreground: oklch(0.98 0 0);
 
   --destructive: oklch(0.62 0.24 25);
@@ -362,3 +364,11 @@
     }
 
 @keyframes console-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* Neon red pulse for key bottom-nav icons; filter+opacity only. */
+@keyframes neon-pulse { 0%,100% { opacity: 1; filter: drop-shadow(0 0 2px var(--primary)) drop-shadow(0 0 6px var(--primary)); } 50% { opacity: .75; filter: drop-shadow(0 0 1px var(--primary)); } }
+.neon-pulse { animation: neon-pulse 2.2s ease-in-out infinite; }
+@keyframes plan-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+.plan-float { animation: plan-float 6s ease-in-out infinite; }
+.plan-float:nth-child(2) { animation-delay: -3s; }
+@media (prefers-reduced-motion: reduce) { .neon-pulse, .plan-float { animation: none; } }

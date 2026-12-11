@@ -6,9 +6,7 @@ const logo = logoAsset.url;
 const NAV_LINKS = [
   { to: "/",        label: "Home",    hash: undefined  },
   { to: "/rewards", label: "Rewards", hash: undefined  },
-  { to: "/netflix", label: "Netflix", hash: undefined },
   { to: "/console-rentals", label: "Play", hash: undefined },
-  { to: "/picks", label: "Picks", hash: undefined },
   { to: "/my-axxess", label: "My Axxess", hash: undefined },
   { to: "/contact", label: "Support", hash: undefined  },
 ] as const;
@@ -175,8 +173,7 @@ export function SiteHeader() {
 
         {/* ── CTA button ────────────────────────────────────────────────── */}
         <Link
-          to="/"
-          hash="plans"
+          to="/netflix"
           style={{
             display:      "inline-flex",
             alignItems:   "center",

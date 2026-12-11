@@ -3,7 +3,6 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { SiteShell } from "@/components/site/SiteShell";
 import { Hero3D } from "@/components/site/Hero3D";
 
-const Pricing      = lazy(() => import("@/components/site/Pricing").then(m => ({ default: m.Pricing })));
 const WatchFinder = lazy(() => import("@/components/site/WatchFinder").then(m => ({ default: m.WatchFinder })));
 const QuickPaths = lazy(() => import("@/components/site/QuickPaths").then(m => ({ default: m.QuickPaths })));
 const HowItWorks   = lazy(() => import("@/components/site/HowItWorks").then(m => ({ default: m.HowItWorks })));
@@ -66,7 +65,6 @@ function HomePage() {
     <SiteShell>
       <Hero3D />
       <DeferredSection minHeight={360}><QuickPaths /></DeferredSection>
-       <DeferredSection minHeight={640}><Pricing /></DeferredSection>
       <DeferredSection minHeight={480}><WatchFinder /></DeferredSection>
       <DeferredSection minHeight={480}><HowItWorks /></DeferredSection>
       <DeferredSection minHeight={420}><Testimonials /></DeferredSection>
