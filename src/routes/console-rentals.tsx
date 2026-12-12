@@ -1,8 +1,8 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Gamepad2, MapPin } from "lucide-react";
 import { SiteShell } from "@/components/site/SiteShell";
 import { Button } from "@/components/ui/button";
-import { useSiteConfig } from "@/lib/siteConfig";
 import consoleImage from "@/assets/ps4-detail.webp.asset.json";
 import { RentalGames } from "@/components/site/RentalGames";
 import { RentalRequest } from "@/components/site/RentalRequest";
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/console-rentals")({
 });
 
 function ConsoleRentalsPage() {
-  const cfg = useSiteConfig();
+  const [selectedGame, setSelectedGame] = useState<{ title: string; selection: number }>();
   return (
     <SiteShell>
       <section className="mx-auto max-w-5xl px-5 py-8 sm:px-8 sm:py-12">
@@ -36,7 +36,7 @@ function ConsoleRentalsPage() {
         <h1 className="mt-4 text-4xl font-bold sm:text-5xl">PS4 rentals</h1>
         <p className="mt-4 text-lg text-muted-foreground">Your living room. Your next arena.</p>
         <img src={consoleImage.url} alt="Black PlayStation 4 console and controller from the Axxess rental poster" width={680} height={584} className="mx-auto aspect-[680/584] w-full max-w-md rounded-lg object-cover mt-8 motion-safe:animate-[console-float_8s_ease-in-out_infinite]" />
-        <RentalGames />
+        <RentalGames onSelectGame={title => setSelectedGame(previous => ({ title, selection: (previous?.selection ?? 0) + 1 }))} />
 
         <div className="mt-10 border-b border-border pb-8">
           <h2 className="flex items-center gap-2 text-xl font-semibold"><Gamepad2 className="size-5 text-primary" /> Your rental includes</h2>
@@ -44,7 +44,7 @@ function ConsoleRentalsPage() {
           <p className="mt-3 font-medium text-foreground">Netflix access is included during your rental.</p>
         </div>
 
-        <GameplayClips />
+        <GameplayClips selectedGame={selectedGame} />
 
         <RentalRequest />
         <div className="mb-6 rounded-lg border border-border bg-card p-5">

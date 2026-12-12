@@ -734,7 +734,7 @@ export function Hero3D() {
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-8 grid w-full max-w-md grid-cols-2 gap-3">
-            <Button asChild className="hero-btn-primary h-auto min-w-0 whitespace-normal px-4 text-center">
+            <Button asChild className="min-h-16 h-full min-w-0 whitespace-normal rounded-full px-3 py-4 text-center text-sm shadow-glow-red">
               <Link to="/netflix">See Netflix prices <ArrowRight /></Link>
             </Button>
             <Button asChild variant="outline" className="h-auto min-w-0 whitespace-normal rounded-full border-glow-alt/60 bg-background px-4 py-3 text-foreground shadow-[0_0_28px_-6px_var(--glow-alt)] hover:bg-card">

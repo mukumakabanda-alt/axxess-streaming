@@ -14,3 +14,12 @@
 - [x] PS4 page: custom duration pricing, structured WhatsApp request, PDF posters, daily highlights, boot guide.
 - [x] Replace News and package quiz with Axxess Picks and movie/series recommendation questions.
 - [x] Verify pricing tests, public pages, rental requests, videos and recommendation results on mobile/desktop.
+
+## Requested refinements
+- [x] Keep recommendations on home; move prices exclusively to the Netflix subpage and restore Rewards navigation.
+- [x] Side-by-side glowing hero buttons, pulsing Play/My Axxess icons, floating Netflix plans.
+- [x] Enlarge autoplay game gallery and connect posters to matching gameplay.
+- [x] Refine rental duration selector, calculate end time, capture details locally and hand off to WhatsApp for payment on delivery.
+- [x] Simplify My Axxess; verify navigation, rentals and prices on mobile and desktop.
+
+- [x] Leave God of War and Modern Warfare 3 video uploads for later at the user’s request; show an honest unavailable-clip message meanwhile.
